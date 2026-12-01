@@ -1,43 +1,52 @@
-# Astro Starter Kit: Minimal
+# Portfólio — Kaue Henrick
 
-```sh
-pnpm create astro@latest -- --template minimal
+Portfólio pessoal estático criado com Astro, Tailwind CSS e suporte a inglês, português e
+espanhol.
+
+## Desenvolvimento
+
+```bash
+pnpm install
+pnpm dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Comandos de qualidade e produção:
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```bash
+pnpm format:check
+pnpm lint
+pnpm build
+pnpm preview
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Mockups de projetos
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+O repositório possui a skill local
+[`project-mockups`](skills/project-mockups/SKILL.md) para criar capas de projetos no mesmo
+padrão visual do Norea, preservando a interface real.
 
-Any static assets, like images, can be placed in the `public/` directory.
+Ela precisa apenas de uma referência da interface e, opcionalmente, do logo do projeto. Para
+um app mobile, ela aplica uma moldura de celular; para dashboard, site ou sistema desktop, uma
+janela de navegador. Sem logo, o mockup fica centralizado. Com logo, a marca aparece à esquerda
+e a interface à direita.
 
-## 🧞 Commands
+```bash
+# Projeto web/desktop com logo
+node skills/project-mockups/scripts/create-project-mockup.mjs \
+  --type web \
+  --logo /caminho/para/logo.svg \
+  --reference /caminho/para/interface.png \
+  --output src/assets/project-exemplo-mockup.webp
 
-All commands are run from the root of the project, from a terminal:
+# App mobile sem logo
+node skills/project-mockups/scripts/create-project-mockup.mjs \
+  --type mobile \
+  --reference /caminho/para/tela.png \
+  --output src/assets/project-exemplo-mockup.webp
+```
 
-| Command                | Action                                           |
-| :--------------------- | :----------------------------------------------- |
-| `pnpm install`         | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+Os arquivos finais têm 1200×800 em WebP. Após gerar o mockup, importe-o em
+`src/components/ProjectSection.astro` e valide com `pnpm format:check`, `pnpm lint` e
+`pnpm build`.
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+A skill fica em `skills/`, fora de `src/`, e não é incluída no build de produção.

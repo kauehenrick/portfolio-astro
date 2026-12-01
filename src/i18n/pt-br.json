@@ -22,6 +22,14 @@
     "title": "Projetos",
     "items": [
       {
+        "name": "FuXi — Gestão de acervo",
+        "subtitle": "Plataforma fullstack para gestão de acervo de biblioteca.",
+        "description": "Aplicação fullstack para gerir livros, autores e gêneros, com autenticação por token, indicadores no painel e desativação e restauração lógica dos cadastros.",
+        "tags": ["React", "TypeScript", "Laravel", "MySQL", "Docker"],
+        "button": "Ver repositório",
+        "link": "https://github.com/kauehenrick/fuxi-manage"
+      },
+      {
         "name": "Norea — Pomodoro local-first",
         "subtitle": "App mobile minimalista para transformar foco em constância.",
         "description": "Pomodoro local-first em React Native e Expo, com histórico em SQLite, backup em JSON e controles na tela bloqueada do Android.",

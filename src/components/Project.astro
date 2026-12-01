@@ -11,13 +11,16 @@ const {
   GithubLink,
   ProjectRow = "flex-row",
   ProjectImageQuality = 82,
+  ProjectImageFrameClass = "",
 } = Astro.props;
 ---
 
 <section
   class={`flex flex-col ${ProjectRow} gap-6 rounded-lg drop-shadow-lg w-full md:items-start`}
 >
-  <figure class="aspect-[3/2] w-full shrink-0 overflow-hidden rounded-lg border-[0.25px] border-gray-300/10 bg-primary-black md:w-75 md:rounded-l-lg">
+  <figure
+    class={`aspect-[3/2] w-full shrink-0 overflow-hidden rounded-lg border-[0.25px] border-gray-300/10 bg-primary-black transition-transform md:w-75 md:rounded-l-lg ${ProjectImageFrameClass}`}
+  >
     <Image
       src={ProjectImage}
       alt={ProjectTitle}
