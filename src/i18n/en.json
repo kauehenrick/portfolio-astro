@@ -36,6 +36,14 @@
         "tags": ["Figma", "UI/UX", "ReactJS", "Typescript"],
         "button": "See more",
         "link": "https://juninhos.com"
+      },
+      {
+        "name": "Norea — Local-first Pomodoro",
+        "subtitle": "A minimal mobile app that turns focus into consistency.",
+        "description": "Built with React Native and Expo, Norea keeps the timer, history, and preferences on the device. It combines SQLite persistence, JSON backups, offline support, Android lock-screen controls, and an interface designed to reduce distractions.",
+        "tags": ["ReactNative", "Expo", "SQLite", "Android", "LocalFirst"],
+        "button": "View repository",
+        "link": "https://github.com/kauehenrick/norea"
       }
     ]
   },

@@ -1,13 +1,14 @@
 ---
 import imgProject1 from "../assets/project-1-image.webp";
 import imgProject2 from "../assets/project-2-image.webp";
+import imgNorea from "../assets/project-norea-image.webp";
 import { getMessages } from "../i18n";
 import Project from "./Project.astro";
 
 const locale = Astro.currentLocale ?? "en";
 const t = getMessages(locale);
 
-const images = [imgProject1, imgProject2];
+const images = [imgProject1, imgProject2, imgNorea];
 ---
 
 <section class="space-y-15">
