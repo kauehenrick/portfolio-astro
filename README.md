@@ -49,4 +49,17 @@ Os arquivos finais têm 1200×800 em WebP. Após gerar o mockup, importe-o em
 `src/components/ProjectSection.astro` e valide com `pnpm format:check`, `pnpm lint` e
 `pnpm build`.
 
+### Via agente de IA
+
+Envie esta instrução ao agente junto da logo e da referência:
+
+```text
+Use a skill local em skills/project-mockups para criar e aplicar o mockup deste projeto.
+Logo: /caminho/para/logo.svg
+Referência: /caminho/para/interface.png
+```
+
+O agente identifica se a referência é mobile ou web/desktop, usa a moldura correta e salva a
+imagem final em `src/assets/`.
+
 A skill fica em `skills/`, fora de `src/`, e não é incluída no build de produção.
