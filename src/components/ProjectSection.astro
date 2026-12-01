@@ -8,7 +8,7 @@ import Project from "./Project.astro";
 const locale = Astro.currentLocale ?? "en";
 const t = getMessages(locale);
 
-const images = [imgProject1, imgProject2, imgNorea];
+const images = [imgNorea, imgProject1, imgProject2];
 ---
 
 <section class="space-y-15">
@@ -22,6 +22,7 @@ const images = [imgProject1, imgProject2, imgNorea];
         ProjectTools={proj.tags}
         ProjectButton={proj.button}
         SeeMoreLink={proj.link}
+        ProjectImageQuality={proj.imageQuality}
         ProjectRow={index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}
       />
     ))

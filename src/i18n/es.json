@@ -1,0 +1,65 @@
+{
+  "header": {
+    "role": "Ingeniero Fullstack",
+    "intro": "Creo aplicaciones web escalables con una arquitectura sólida, interfaces modernas e integraciones confiables entre frontend y backend."
+  },
+  "skills": {
+    "title": "Lo que resuelvo",
+    "items": [
+      "Arquitectura fullstack (React, Next.js, Node.js, Laravel)",
+      "Flujos de negocio complejos, APIs y sistemas dinámicos",
+      "Interfaces modernas enfocadas en usabilidad y rendimiento",
+      "Integración con bases de datos, automatizaciones y equipos de producto"
+    ]
+  },
+  "tools": {
+    "title": "Herramientas",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "others": "Otros"
+  },
+  "projects": {
+    "title": "Proyectos",
+    "items": [
+      {
+        "name": "Norea — Pomodoro local-first",
+        "subtitle": "App móvil minimalista para convertir el enfoque en constancia.",
+        "description": "Pomodoro local-first con React Native y Expo, historial en SQLite, backup en JSON y controles en la pantalla bloqueada de Android.",
+        "tags": ["ReactNative", "Expo", "SQLite", "Android", "LocalFirst"],
+        "button": "Ver repositorio",
+        "link": "https://github.com/kauehenrick/norea"
+      },
+      {
+        "name": "UI Design - BitPDV",
+        "subtitle": "Rediseño de ERP para punto de venta y módulos operativos.",
+        "description": "Enfocado en usabilidad, claridad operativa y escalabilidad de los flujos de trabajo.",
+        "tags": ["Figma", "Adobe Photoshop", "UI/UX"],
+        "button": "Ver más",
+        "link": "https://drive.google.com/file/d/1iypcRx72r7b0vFUmz5mf8wAJplISrBjX/view?usp=drive_link"
+      },
+      {
+        "name": "Juninhos - Rediseño del sitio de la comunidad",
+        "subtitle": "Rediseño del sitio de una comunidad voluntaria de tecnología.",
+        "description": "Rediseño enfocado en una navegación clara, jerarquía de contenido y una experiencia más accesible para la comunidad.",
+        "tags": ["Figma", "UI/UX", "ReactJS", "TypeScript"],
+        "imageQuality": 90,
+        "button": "Ver más",
+        "link": "https://juninhos.com"
+      }
+    ]
+  },
+  "contact": {
+    "title": "Construyamos algo confiable",
+    "text": "Si necesitas a alguien que entiende producto, frontend y backend de forma integrada, puedo ayudar.",
+    "text2": "Disponible para proyectos freelance y oportunidades a tiempo completo.",
+    "form": {
+      "nameLabel": "Nombre",
+      "namePlaceholder": "NOMBRE",
+      "emailLabel": "Correo electrónico",
+      "emailPlaceholder": "CORREO ELECTRÓNICO",
+      "messageLabel": "Mensaje",
+      "messagePlaceholder": "Tu mensaje...",
+      "submitButton": "Enviar"
+    }
+  }
+}

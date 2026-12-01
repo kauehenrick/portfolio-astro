@@ -10,21 +10,27 @@ const {
   SeeMoreLink,
   GithubLink,
   ProjectRow = "flex-row",
+  ProjectImageQuality = 82,
 } = Astro.props;
 ---
 
 <section
-  class={`flex flex-col ${ProjectRow} gap-6 rounded-lg drop-shadow-lg w-full`}
+  class={`flex flex-col ${ProjectRow} gap-6 rounded-lg drop-shadow-lg w-full md:items-start`}
 >
-  <Image
-    src={ProjectImage}
-    alt="Imagem referente ao projeto"
-    class="border-[0.25px] border-gray-300/10 rounded-lg md:rounded-l-lg object-cover md:w-75 h-auto"
-  />
+  <figure class="aspect-[3/2] w-full shrink-0 overflow-hidden rounded-lg border-[0.25px] border-gray-300/10 bg-primary-black md:w-75 md:rounded-l-lg">
+    <Image
+      src={ProjectImage}
+      alt={ProjectTitle}
+      class="h-full w-full object-cover"
+      widths={[360, 600]}
+      sizes="(min-width: 768px) 300px, calc(100vw - 2.5rem)"
+      quality={ProjectImageQuality}
+    />
+  </figure>
 
-  <main class="flex flex-col justify-between h-auto min-h-full">
+  <div class="flex flex-col justify-between h-auto min-h-full">
     <div>
-      <p class="text-xl font-semibold">{ProjectTitle}</p>
+      <h3 class="text-xl font-semibold">{ProjectTitle}</h3>
       <p class="text-xs dark:font-light mt-2 mb-3">
         {ProjectSubtitle}
       </p>
@@ -48,6 +54,8 @@ const {
             class="flex items-center gap-2 cursor-pointer"
             href={SeeMoreLink}
             target="_blank"
+            rel="noreferrer"
+            aria-label={`${ProjectButton}: ${ProjectTitle}`}
           >
             <p class="dark:font-light">{ProjectButton}</p>→
           </a>
@@ -66,5 +74,5 @@ const {
         )
       }
     </footer>
-  </main>
+  </div>
 </section>

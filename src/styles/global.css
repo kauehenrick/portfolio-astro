@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap");
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -9,9 +7,11 @@
   --color-secondary-black: #060612;
   --color-primary-white: #f2f2f2;
   --color-primary-gray: #1d1c1f;
-  --font-spacemono: "Space Mono", monospace, Courier;
+  --font-spacemono: ui-monospace, "Cascadia Code", "SFMono-Regular", monospace;
   --text-2-5xl: 1.75rem;
-  --font-sans: "Roboto", "sans-serif";
+  --font-sans:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
 }
 
 * {
@@ -20,4 +20,29 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+::view-transition-old(root) {
+  animation: 140ms ease-out both fade-out;
+}
+
+::view-transition-new(root) {
+  animation: 200ms ease-in both fade-in;
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }

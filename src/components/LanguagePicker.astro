@@ -2,26 +2,72 @@
 import { Image } from "astro:assets";
 
 import brazilLogoImg from "../assets/brasil.webp";
+import spainLogoImg from "../assets/espanha.webp";
 import usaLogoImg from "../assets/estados-unidos.webp";
 
 const { pathname } = Astro.url;
 
 const stripLocale = (path: string) =>
-  path.replace(/^\/(pt-br|en)(?=\/|$)/, "") || "/";
+  path.replace(/^\/(pt-br|es|en)(?=\/|$)/, "") || "/";
 
 const basePath = stripLocale(pathname);
 
-const locale = pathname.startsWith("/pt-br") ? "pt-br" : "en";
+const locale = pathname.startsWith("/pt-br")
+  ? "pt-br"
+  : pathname.startsWith("/es")
+    ? "es"
+    : "en";
+
+const languages = {
+  en: { label: "English", image: usaLogoImg, href: basePath },
+  "pt-br": { label: "Português", image: brazilLogoImg, href: `/pt-br${basePath}` },
+  es: { label: "Español", image: spainLogoImg, href: `/es${basePath}` },
+};
+
+const currentLanguage = languages[locale];
+const languageControlLabel = {
+  en: "Change language",
+  "pt-br": "Mudar idioma",
+  es: "Cambiar idioma",
+}[locale];
 ---
 
-<a
-  href={locale === "en" ? `/pt-br${basePath}` : basePath}
-  class="h-fit"
->
-  <Image
-    src={locale === "en" ? brazilLogoImg : usaLogoImg}
-    alt={`logo ${brazilLogoImg}`}
-    class="size-3.5"
-    loading="eager"
-  />
-</a>
+<details class="group relative">
+  <summary
+    class="flex size-11 cursor-pointer list-none items-center justify-center [&::-webkit-details-marker]:hidden"
+    aria-label={`${languageControlLabel}: ${currentLanguage.label}`}
+  >
+    <Image
+      src={currentLanguage.image}
+      alt=""
+      class="size-3.5"
+      widths={[28, 56]}
+      sizes="14px"
+      loading="eager"
+    />
+  </summary>
+
+  <ul class="absolute bottom-full right-0 z-10 mb-2 flex min-w-35 flex-col rounded border-[0.1px] border-primary-gray bg-primary-white p-1 shadow-lg dark:bg-secondary-black">
+    {
+      Object.entries(languages).map(([code, language]) => (
+        <li>
+          <a
+            href={language.href}
+            class="flex min-h-10 items-center gap-2 rounded px-2 text-sm hover:bg-primary-gray/20"
+            aria-current={code === locale ? "page" : undefined}
+          >
+            <Image
+              src={language.image}
+              alt=""
+              class="size-3.5"
+              widths={[28, 56]}
+              sizes="14px"
+              loading="eager"
+            />
+            {language.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>

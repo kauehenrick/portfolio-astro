@@ -22,6 +22,14 @@
     "title": "Projects",
     "items": [
       {
+        "name": "Norea — Local-first Pomodoro",
+        "subtitle": "A minimal mobile app that turns focus into consistency.",
+        "description": "A local-first Pomodoro built with React Native and Expo, with SQLite history, JSON backups, and Android lock-screen controls.",
+        "tags": ["ReactNative", "Expo", "SQLite", "Android", "LocalFirst"],
+        "button": "View repository",
+        "link": "https://github.com/kauehenrick/norea"
+      },
+      {
         "name": "UI Design - BitPDV",
         "subtitle": "ERP redesign for point of sale and operational modules.",
         "description": "Focused on usability, scalable workflows, and integration between product and business operations.",
@@ -32,18 +40,11 @@
       {
         "name": "Juninhos - Community Website Redesign",
         "subtitle": "Website redesign for a volunteer-driven technology community.",
-        "description": "Redesigned the community's digital experience, focusing on modern UI, intuitive navigation, clear content hierarchy, and accessibility to make technology education and community participation more approachable for beginners.",
+        "description": "Redesign focused on clear navigation, content hierarchy, and a more accessible experience for the community.",
         "tags": ["Figma", "UI/UX", "ReactJS", "Typescript"],
+        "imageQuality": 90,
         "button": "See more",
         "link": "https://juninhos.com"
-      },
-      {
-        "name": "Norea — Local-first Pomodoro",
-        "subtitle": "A minimal mobile app that turns focus into consistency.",
-        "description": "Built with React Native and Expo, Norea keeps the timer, history, and preferences on the device. It combines SQLite persistence, JSON backups, offline support, Android lock-screen controls, and an interface designed to reduce distractions.",
-        "tags": ["ReactNative", "Expo", "SQLite", "Android", "LocalFirst"],
-        "button": "View repository",
-        "link": "https://github.com/kauehenrick/norea"
       }
     ]
   },
@@ -52,8 +53,11 @@
     "text": "If you need someone who understands product, backend, and frontend equally well, I can help.",
     "text2": "Available for freelance and full-time opportunities.",
     "form": {
+      "nameLabel": "Name",
       "namePlaceholder": "NAME",
+      "emailLabel": "Email",
       "emailPlaceholder": "EMAIL",
+      "messageLabel": "Message",
       "messagePlaceholder": "Your message...",
       "submitButton": "Send"
     }
