@@ -1,7 +1,6 @@
 ---
-import imgProject1 from "../assets/project-1-image.webp";
 import imgFuxi from "../assets/project-fuxi-mockup.webp";
-import imgProject2 from "../assets/project-juninhos-mockup.webp";
+import imgJuninhos from "../assets/project-juninhos-mockup.webp";
 import imgNorea from "../assets/project-norea-image.webp";
 import { getMessages } from "../i18n";
 import Project from "./Project.astro";
@@ -9,7 +8,9 @@ import Project from "./Project.astro";
 const locale = Astro.currentLocale ?? "en";
 const t = getMessages(locale);
 
-const images = [imgFuxi, imgNorea, imgProject1, imgProject2];
+// Order must match t.projects.items in src/i18n/*.json
+const images = [imgFuxi, imgNorea, imgJuninhos];
+const lastIndex = images.length - 1;
 ---
 
 <section class="space-y-15">
@@ -25,10 +26,10 @@ const images = [imgFuxi, imgNorea, imgProject1, imgProject2];
         SeeMoreLink={proj.link}
         ProjectImageQuality={proj.imageQuality}
         ProjectImageFrameClass={
-          index === 0
-            ? "md:[transform:perspective(900px)_rotateY(-2deg)_rotateX(1deg)]"
-            : index === 3
-              ? "md:[transform:perspective(900px)_rotateY(2deg)_rotateX(1deg)]"
+          index === 0 || index === lastIndex
+            ? index % 2 === 0
+              ? "md:[transform:perspective(900px)_rotateY(-2deg)_rotateX(1deg)]"
+              : "md:[transform:perspective(900px)_rotateY(2deg)_rotateX(1deg)]"
             : ""
         }
         ProjectRow={index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}

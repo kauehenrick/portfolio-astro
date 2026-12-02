@@ -1,15 +1,15 @@
 {
   "header": {
     "role": "Ingeniero Fullstack",
-    "intro": "Creo aplicaciones web escalables con una arquitectura sólida, interfaces modernas e integraciones confiables entre frontend y backend."
+    "intro": "Construyo aplicaciones web con reglas de negocio complejas, desde el modelado de datos y las APIs hasta la interfaz, usando TypeScript, Node.js y PostgreSQL."
   },
   "skills": {
     "title": "Lo que resuelvo",
     "items": [
-      "Arquitectura fullstack (React, Next.js, Node.js, Laravel)",
-      "Flujos de negocio complejos, APIs y sistemas dinámicos",
-      "Interfaces modernas enfocadas en usabilidad y rendimiento",
-      "Integración con bases de datos, automatizaciones y equipos de producto"
+      "APIs y modelado de datos (Node.js, NestJS, Laravel, PostgreSQL)",
+      "Reglas de negocio complejas e interfaces dinámicas basadas en configuración",
+      "Migración de datos: de hojas de cálculo desordenadas a modelos relacionales",
+      "Interfaces modernas y usables con React y Next.js"
     ]
   },
   "tools": {
@@ -38,14 +38,6 @@
         "link": "https://github.com/kauehenrick/norea"
       },
       {
-        "name": "UI Design - BitPDV",
-        "subtitle": "Rediseño de ERP para punto de venta y módulos operativos.",
-        "description": "Enfocado en usabilidad, claridad operativa y escalabilidad de los flujos de trabajo.",
-        "tags": ["Figma", "Adobe Photoshop", "UI/UX"],
-        "button": "Ver más",
-        "link": "https://drive.google.com/file/d/1iypcRx72r7b0vFUmz5mf8wAJplISrBjX/view?usp=drive_link"
-      },
-      {
         "name": "Juninhos - Rediseño del sitio de la comunidad",
         "subtitle": "Rediseño del sitio de una comunidad voluntaria de tecnología.",
         "description": "Rediseño enfocado en una navegación clara, jerarquía de contenido y una experiencia más accesible para la comunidad.",
@@ -58,8 +50,7 @@
   },
   "contact": {
     "title": "Construyamos algo confiable",
-    "text": "Si necesitas a alguien que entiende producto, frontend y backend de forma integrada, puedo ayudar.",
-    "text2": "Disponible para proyectos freelance y oportunidades a tiempo completo.",
+    "text": "¿Tienes un proyecto, una idea o una pregunta? Envíame un mensaje.",
     "form": {
       "nameLabel": "Nombre",
       "namePlaceholder": "NOMBRE",

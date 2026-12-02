@@ -1,15 +1,15 @@
 {
   "header": {
     "role": "Fullstack Engineer",
-    "intro": "I build scalable web applications with strong architecture, modern interfaces, and reliable backend integrations."
+    "intro": "I build web applications with complex business rules, from data modeling and APIs to the interface, using TypeScript, Node.js and PostgreSQL."
   },
   "skills": {
     "title": "What I solve",
     "items": [
-      "Fullstack architecture (React, Next.js, Node.js, Laravel)",
-      "Complex business workflows, APIs, and dynamic systems",
-      "Modern interfaces with focus on usability and performance",
-      "Database integration, automation, and collaboration with product teams"
+      "Backend APIs and data modeling (Node.js, NestJS, Laravel, PostgreSQL)",
+      "Complex business rules and configuration-driven, dynamic interfaces",
+      "Data migration: turning messy spreadsheets into relational models",
+      "Modern, usable interfaces with React and Next.js"
     ]
   },
   "tools": {
@@ -38,14 +38,6 @@
         "link": "https://github.com/kauehenrick/norea"
       },
       {
-        "name": "UI Design - BitPDV",
-        "subtitle": "ERP redesign for point of sale and operational modules.",
-        "description": "Focused on usability, scalable workflows, and integration between product and business operations.",
-        "tags": ["Figma", "Adobe Photoshop", "UI/UX"],
-        "button": "See more",
-        "link": "https://drive.google.com/file/d/1iypcRx72r7b0vFUmz5mf8wAJplISrBjX/view?usp=drive_link"
-      },
-      {
         "name": "Juninhos - Community Website Redesign",
         "subtitle": "Website redesign for a volunteer-driven technology community.",
         "description": "Redesign focused on clear navigation, content hierarchy, and a more accessible experience for the community.",
@@ -58,8 +50,7 @@
   },
   "contact": {
     "title": "Let's build something reliable",
-    "text": "If you need someone who understands product, backend, and frontend equally well, I can help.",
-    "text2": "Available for freelance and full-time opportunities.",
+    "text": "Have a project, an idea or a question? Send me a message.",
     "form": {
       "nameLabel": "Name",
       "namePlaceholder": "NAME",
