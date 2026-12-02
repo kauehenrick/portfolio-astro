@@ -1,7 +1,7 @@
 {
   "header": {
-    "role": "Ingeniero Fullstack",
-    "intro": "Construyo aplicaciones web con reglas de negocio complejas, desde el modelado de datos y las APIs hasta la interfaz, usando TypeScript, Node.js y PostgreSQL."
+    "role": "Ingeniero Full Stack",
+    "intro": "Construyo aplicaciones web con reglas de negocio complejas, desde el modelado de datos y las APIs hasta la interfaz, usando TypeScript, Node.js, Laravel y PostgreSQL."
   },
   "skills": {
     "title": "Lo que resuelvo",
@@ -23,8 +23,8 @@
     "items": [
       {
         "name": "FuXi - Gestión de colección",
-        "subtitle": "Plataforma fullstack para gestionar una colección de biblioteca.",
-        "description": "Aplicación fullstack para libros, autores y géneros, con autenticación por token, indicadores en el panel y desactivación y restauración lógica de registros.",
+        "subtitle": "Plataforma full stack para gestionar una colección de biblioteca.",
+        "description": "Aplicación full stack para libros, autores y géneros, con autenticación por token, indicadores en el panel y desactivación y restauración lógica de registros.",
         "tags": ["React", "TypeScript", "Laravel", "MySQL", "Docker"],
         "button": "Ver repositorio",
         "link": "https://github.com/kauehenrick/fuxi-manage"
