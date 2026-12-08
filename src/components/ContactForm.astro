@@ -5,7 +5,12 @@ const locale = Astro.currentLocale ?? "en";
 const t = getMessages(locale);
 ---
 
-<form method="post" id="contact-form" class="flex flex-col w-full gap-8.5">
+<form
+  method="post"
+  id="contact-form"
+  class="flex flex-col w-full gap-8.5"
+  data-anim="fade"
+>
   <label class="sr-only" for="contact-name">{t.contact.form.nameLabel}</label>
   <input
     id="contact-name"

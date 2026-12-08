@@ -1,0 +1,302 @@
+---
+// Page animations. Include once inside <head>.
+//
+// Above the fold (hero) is animated with CSS only, so it never waits for JS
+// and does not affect FCP/LCP. Everything else uses GSAP, loaded lazily after
+// the page has finished loading.
+//
+// Opt-in attributes:
+//   data-hero (+ style="--i:N" for stagger), data-hero-portrait
+//   data-anim="title" | "title-split" | "skill" | "line" | "tool"
+//            | "project-frame" | "project-text" | "fade"
+//   data-tools-group, data-anim-project, data-anim-img, data-tilt-y
+---
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    [data-hero] {
+      animation: hero-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--i, 0) * 80ms);
+    }
+
+    [data-hero-portrait] {
+      animation: hero-portrait-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+  }
+
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+  }
+
+  @keyframes hero-portrait-in {
+    from {
+      scale: 1.04;
+    }
+  }
+</style>
+
+<script>
+  import type { gsap as GSAP } from "gsap";
+
+  type Libs = {
+    gsap: typeof GSAP;
+    SplitText: typeof import("gsap/SplitText").SplitText;
+  };
+
+  let libs: Promise<Libs> | null = null;
+  let mm: ReturnType<typeof GSAP.matchMedia> | null = null;
+  let cleanups: Array<() => void> = [];
+  let runId = 0;
+
+  function loadLibs(): Promise<Libs> {
+    libs ??= Promise.all([
+      import("gsap"),
+      import("gsap/ScrollTrigger"),
+      import("gsap/SplitText"),
+    ]).then(([{ gsap }, { ScrollTrigger }, { SplitText }]) => {
+      gsap.registerPlugin(ScrollTrigger, SplitText);
+      return { gsap, SplitText };
+    });
+    return libs;
+  }
+
+  // Wait for the load event, then for an idle moment, so GSAP never competes
+  // with the images and fonts of the first paint.
+  function afterLoadIdle(): Promise<void> {
+    return new Promise((resolve) => {
+      const idle = () =>
+        "requestIdleCallback" in window
+          ? window.requestIdleCallback(() => resolve(), { timeout: 1500 })
+          : setTimeout(resolve, 200);
+      if (document.readyState === "complete") idle();
+      else window.addEventListener("load", idle, { once: true });
+    });
+  }
+
+  function runCleanups() {
+    cleanups.forEach((fn) => fn());
+    cleanups = [];
+  }
+
+  function teardown() {
+    runId++;
+    runCleanups();
+    mm?.revert();
+    mm = null;
+  }
+
+  const $ = <T extends Element = HTMLElement>(
+    sel: string,
+    scope: Document | Element = document,
+  ) => Array.from(scope.querySelectorAll<T>(sel));
+
+  const onScroll = (trigger: Element, start = "top 85%") => ({
+    trigger,
+    start,
+    once: true,
+  });
+
+  function animate({ gsap, SplitText }: Libs, finePointer: boolean) {
+    // Section titles
+    $("[data-anim='title']").forEach((el) => {
+      gsap.from(el, {
+        autoAlpha: 0,
+        y: 16,
+        duration: 0.6,
+        ease: "power3.out",
+        scrollTrigger: onScroll(el),
+      });
+    });
+
+    // Contact title: line-by-line reveal
+    $("[data-anim='title-split']").forEach((el) => {
+      SplitText.create(el, {
+        type: "lines",
+        mask: "lines",
+        autoSplit: true,
+        onSplit: (self) =>
+          gsap.from(self.lines, {
+            yPercent: 100,
+            duration: 0.7,
+            stagger: 0.1,
+            ease: "power3.out",
+            scrollTrigger: onScroll(el),
+          }),
+      });
+    });
+
+    // "What I solve": items rise, divider lines draw from left to right
+    const skills = $("[data-anim='skill']");
+    if (skills.length) {
+      gsap
+        .timeline({
+          defaults: { ease: "power3.out" },
+          scrollTrigger: onScroll(skills[0]),
+        })
+        .from(skills, { autoAlpha: 0, y: 12, duration: 0.5, stagger: 0.08 })
+        .from(
+          $("[data-anim='line']"),
+          {
+            scaleX: 0,
+            transformOrigin: "left center",
+            duration: 0.8,
+            stagger: 0.08,
+          },
+          0.15,
+        );
+    }
+
+    // Tools: icons come in one after another, per group
+    $("[data-tools-group]").forEach((group) => {
+      gsap.from($("[data-anim='tool']", group), {
+        autoAlpha: 0,
+        y: 8,
+        duration: 0.4,
+        stagger: 0.03,
+        ease: "power2.out",
+        clearProps: "transform",
+        scrollTrigger: onScroll(group, "top 90%"),
+      });
+    });
+
+    // Projects
+    $("[data-anim-project]").forEach((project) => {
+      const frame = project.querySelector<HTMLElement>(
+        "[data-anim='project-frame']",
+      );
+      const img = project.querySelector<HTMLElement>("[data-anim-img]");
+      const text = project.querySelector<HTMLElement>(
+        "[data-anim='project-text']",
+      );
+      if (!frame) return;
+
+      gsap
+        .timeline({
+          defaults: { ease: "power3.out" },
+          scrollTrigger: onScroll(project),
+        })
+        .from(frame, { autoAlpha: 0, y: 24, duration: 0.7 })
+        .from(text, { autoAlpha: 0, y: 16, duration: 0.6 }, "-=0.45");
+
+      // Subtle parallax of the image inside its frame
+      if (img) {
+        gsap.set(img, { scale: 1.12 });
+        gsap.fromTo(
+          img,
+          { yPercent: -4 },
+          {
+            yPercent: 4,
+            ease: "none",
+            scrollTrigger: {
+              trigger: frame,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          },
+        );
+      }
+
+      if (!finePointer) return;
+
+      // Tilt follows the cursor, starting from the frame's resting angle
+      const baseY = Number(frame.dataset.tiltY ?? 0);
+      const baseX = baseY ? 1 : 0;
+      gsap.set(frame, {
+        transformPerspective: 900,
+        rotationY: baseY,
+        rotationX: baseX,
+      });
+
+      const toY = gsap.quickTo(frame, "rotationY", {
+        duration: 0.5,
+        ease: "power3.out",
+      });
+      const toX = gsap.quickTo(frame, "rotationX", {
+        duration: 0.5,
+        ease: "power3.out",
+      });
+
+      const move = (e: PointerEvent) => {
+        const r = frame.getBoundingClientRect();
+        toY(baseY + ((e.clientX - r.left) / r.width - 0.5) * 8);
+        toX(baseX - ((e.clientY - r.top) / r.height - 0.5) * 8);
+      };
+      const leave = () => {
+        toY(baseY);
+        toX(baseX);
+      };
+
+      frame.addEventListener("pointermove", move);
+      frame.addEventListener("pointerleave", leave);
+      cleanups.push(() => {
+        frame.removeEventListener("pointermove", move);
+        frame.removeEventListener("pointerleave", leave);
+      });
+    });
+
+    // Contact text, e-mail and form
+    $("[data-anim='fade']").forEach((el) => {
+      gsap.from(el, {
+        autoAlpha: 0,
+        y: 12,
+        duration: 0.6,
+        ease: "power3.out",
+        scrollTrigger: onScroll(el, "top 90%"),
+      });
+    });
+
+    // Theme toggle: the new icon spins in
+    const toggle = document.getElementById("theme-toggle");
+    if (toggle) {
+      const spin = () => {
+        const icon = $("#icon-sun, #icon-moon", toggle).find(
+          (i) => !(i as HTMLElement).hidden,
+        );
+        if (icon) {
+          gsap.fromTo(
+            icon,
+            { rotate: -90, scale: 0.6 },
+            { rotate: 0, scale: 1, duration: 0.4, ease: "back.out(2)" },
+          );
+        }
+      };
+      toggle.addEventListener("click", spin);
+      cleanups.push(() => toggle.removeEventListener("click", spin));
+    }
+  }
+
+  async function init() {
+    teardown();
+    const id = runId;
+
+    await afterLoadIdle();
+    const loaded = await loadLibs();
+    if (id !== runId) return; // navigated away while loading
+
+    mm = loaded.gsap.matchMedia();
+    mm.add(
+      {
+        motion: "(prefers-reduced-motion: no-preference)",
+        fine: "(pointer: fine) and (min-width: 768px)",
+      },
+      (ctx) => {
+        const { motion, fine } = ctx.conditions as {
+          motion: boolean;
+          fine: boolean;
+        };
+        runCleanups();
+        if (!motion) return;
+        animate(loaded, fine);
+        // Runs when the media conditions change and the context is reverted
+        return runCleanups;
+      },
+    );
+  }
+
+  document.addEventListener("astro:page-load", init);
+  document.addEventListener("astro:before-swap", teardown);
+</script>

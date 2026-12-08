@@ -25,6 +25,9 @@ const lastIndex = images.length - 1;
         ProjectButton={proj.button}
         SeeMoreLink={proj.link}
         ProjectImageQuality={proj.imageQuality}
+        ProjectTilt={
+          index === 0 || index === lastIndex ? (index % 2 === 0 ? -2 : 2) : 0
+        }
         ProjectImageFrameClass={
           index === 0 || index === lastIndex
             ? index % 2 === 0

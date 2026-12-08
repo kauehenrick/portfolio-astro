@@ -12,26 +12,34 @@ const {
   ProjectRow = "flex-row",
   ProjectImageQuality = 82,
   ProjectImageFrameClass = "",
+  ProjectTilt = 0,
 } = Astro.props;
 ---
 
 <section
   class={`flex flex-col ${ProjectRow} gap-6 rounded-lg drop-shadow-lg w-full md:items-start`}
+  data-anim-project
 >
   <figure
-    class={`aspect-[3/2] w-full shrink-0 overflow-hidden rounded-lg border-[0.25px] border-gray-300/10 bg-primary-black transition-transform md:w-75 md:rounded-l-lg ${ProjectImageFrameClass}`}
+    class={`aspect-[3/2] w-full shrink-0 overflow-hidden rounded-lg border-[0.25px] border-gray-300/10 bg-primary-black md:w-75 md:rounded-l-lg ${ProjectImageFrameClass}`}
+    data-anim="project-frame"
+    data-tilt-y={ProjectTilt}
   >
     <Image
       src={ProjectImage}
       alt={ProjectTitle}
       class="h-full w-full object-cover"
+      data-anim-img
       widths={[360, 600]}
       sizes="(min-width: 768px) 300px, calc(100vw - 2.5rem)"
       quality={ProjectImageQuality}
     />
   </figure>
 
-  <div class="flex flex-col justify-between h-auto min-h-full">
+  <div
+    class="flex flex-col justify-between h-auto min-h-full"
+    data-anim="project-text"
+  >
     <div>
       <h3 class="text-xl font-semibold">{ProjectTitle}</h3>
       <p class="text-xs dark:font-light mt-2 mb-3">

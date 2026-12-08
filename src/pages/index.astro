@@ -6,6 +6,7 @@ import { ClientRouter } from "astro:transitions";
 
 import headerLogoImg from "../assets/header-logo.webp";
 import kaueWeberImg from "../assets/kaue-weber-image.webp";
+import Animations from "../components/Animations.astro";
 import ContactForm from "../components/ContactForm.astro";
 import LanguagePicker from "../components/LanguagePicker.astro";
 import ProjectsSection from "../components/ProjectSection.astro";
@@ -35,6 +36,7 @@ const t = getMessages(locale);
     <meta name="theme-color" content="#050514" />
     <meta name="generator" content={Astro.generator} />
     <title>Kauê Weber</title>
+    <Animations />
   </head>
   <body
     class="bg-primary-white text-primary-black dark:bg-primary-black dark:text-primary-white"
@@ -48,20 +50,26 @@ const t = getMessages(locale);
         <div class="flex flex-col gap-6">
           <Image
             src={headerLogoImg}
+            data-hero
+            style="--i: 0"
             class="w-25 h-12.25 in-dark:invert"
             alt=""
             loading="eager"
           />
 
-          <ul class="flex dark:font-light text-sm mr-2">
+          <ul class="flex dark:font-light text-sm mr-2" data-hero style="--i: 1">
             <li>{t.header.role}</li>
           </ul>
 
-          <p class="max-w-75">
+          <p class="max-w-75" data-hero style="--i: 2">
             {t.header.intro}
           </p>
 
-          <ul class="flex dark:font-light text-sm gap-3">
+          <ul
+            class="flex dark:font-light text-sm gap-3"
+            data-hero
+            style="--i: 3"
+          >
             <li>
               <a
                 href="https://github.com/kauehenrick"
@@ -114,6 +122,7 @@ const t = getMessages(locale);
 
         <Image
           src={kaueWeberImg}
+          data-hero-portrait
           class="md:w-62 max-sm:rounded md:rounded-r"
           alt="Portrait of Kauê Weber"
           loading="eager"
@@ -124,14 +133,14 @@ const t = getMessages(locale);
       </section>
 
       <section class="pb-20" id="skills">
-        <h2 class="text-2-5xl mb-6">{t.skills.title}</h2>
+        <h2 class="text-2-5xl mb-6" data-anim="title">{t.skills.title}</h2>
 
         <ul class="flex flex-col gap-3 text-lg">
           {
             t.skills.items.map((skill) => (
-              <li>
+              <li data-anim="skill">
                 <p class="mb-2.5">{skill}</p>
-                <hr />
+                <hr data-anim="line" />
               </li>
             ))
           }
@@ -139,13 +148,13 @@ const t = getMessages(locale);
       </section>
 
       <section class="pb-20" id="tools">
-        <h2 class="text-2-5xl mb-6">{t.tools.title}</h2>
+        <h2 class="text-2-5xl mb-6" data-anim="title">{t.tools.title}</h2>
 
         <ToolsSection />
       </section>
 
       <section class="pb-20" id="projects">
-        <h2 class="text-2-5xl mb-6">{t.projects.title}</h2>
+        <h2 class="text-2-5xl mb-6" data-anim="title">{t.projects.title}</h2>
 
         <ProjectsSection />
       </section>
@@ -155,13 +164,13 @@ const t = getMessages(locale);
         id="contact"
       >
         <div class="flex flex-col gap-6">
-          <h2 class="text-2-5xl md:max-w-52">{t.contact.title}</h2>
+          <h2 class="text-2-5xl md:max-w-52" data-anim="title-split">{t.contact.title}</h2>
 
-          <p>
+          <p data-anim="fade">
             {t.contact.text}
           </p>
 
-          <ul class="flex flex-col gap-4">
+          <ul class="flex flex-col gap-4" data-anim="fade">
             <li class="flex items-center gap-1.5">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
