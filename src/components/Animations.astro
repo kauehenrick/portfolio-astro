@@ -103,7 +103,7 @@
     // Section titles
     $("[data-anim='title']").forEach((el) => {
       gsap.from(el, {
-        autoAlpha: 0,
+        opacity: 0,
         y: 16,
         duration: 0.6,
         ease: "power3.out",
@@ -136,7 +136,7 @@
           defaults: { ease: "power3.out" },
           scrollTrigger: onScroll(skills[0]),
         })
-        .from(skills, { autoAlpha: 0, y: 12, duration: 0.5, stagger: 0.08 })
+        .from(skills, { opacity: 0, y: 12, duration: 0.5, stagger: 0.08 })
         .from(
           $("[data-anim='line']"),
           {
@@ -152,7 +152,7 @@
     // Tools: icons come in one after another, per group
     $("[data-tools-group]").forEach((group) => {
       gsap.from($("[data-anim='tool']", group), {
-        autoAlpha: 0,
+        opacity: 0,
         y: 8,
         duration: 0.4,
         stagger: 0.03,
@@ -178,8 +178,8 @@
           defaults: { ease: "power3.out" },
           scrollTrigger: onScroll(project),
         })
-        .from(frame, { autoAlpha: 0, y: 24, duration: 0.7 })
-        .from(text, { autoAlpha: 0, y: 16, duration: 0.6 }, "-=0.45");
+        .from(frame, { opacity: 0, y: 24, duration: 0.7 })
+        .from(text, { opacity: 0, y: 16, duration: 0.6 }, "-=0.45");
 
       // Subtle parallax of the image inside its frame
       if (img) {
@@ -241,7 +241,7 @@
     // Contact text, e-mail and form
     $("[data-anim='fade']").forEach((el) => {
       gsap.from(el, {
-        autoAlpha: 0,
+        opacity: 0,
         y: 12,
         duration: 0.6,
         ease: "power3.out",
